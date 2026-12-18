@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F5F7FB">
+    <title>TaskFlow — To-Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="task-card" aria-label="TaskFlow To-Do Application">
+        <header class="app-header">
+          <div class="brand">
+            <div class="brand-title">
+              <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.25a9.75 9.75 0 1 0 0 19.5 9.75 9.75 0 0 0 0-19.5Zm4.7 7.03-5.3 6.35a1 1 0 0 1-1.48.08l-2.62-2.5a1 1 0 1 1 1.38-1.45l1.85 1.77 4.64-5.56a1 1 0 1 1 1.53 1.31Z"/>
+              </svg>
+              <h1>TaskFlow</h1>
+            </div>
+            <p class="subtitle">Stay organized. Get things done.</p>
+          </div>
+          <span class="task-counter" id="task-counter" aria-live="polite">0 tasks left</span>
+        </header>
+
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="task-input">What needs to be done?</label>
+          <input
+            class="task-input"
+            id="task-input"
+            name="task"
+            type="text"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+          >
+          <button class="add-button" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Add</span>
+          </button>
+        </form>
+
+        <div class="filter-area">
+          <div class="filter-tabs" role="group" aria-label="Filter tasks">
+            <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-tab" type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter-tab" type="button" data-filter="done" aria-pressed="false">Done</button>
+          </div>
+          <button class="clear-button" id="clear-completed" type="button">Clear completed</button>
+        </div>
+
+        <div class="task-content">
+          <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 4.75h6a1.75 1.75 0 0 1 1.75 1.75v.25h1A1.75 1.75 0 0 1 19.5 8.5v10A1.75 1.75 0 0 1 17.75 20.25h-11A1.75 1.75 0 0 1 5 18.5v-10a1.75 1.75 0 0 1 1.75-1.75h.5V6.5A1.75 1.75 0 0 1 9 4.75Zm0 1.5a.25.25 0 0 0-.25.25v.25h6.5V6.5a.25.25 0 0 0-.25-.25H9Zm-.25 3.5a.75.75 0 0 0-1.5 0v7.5a.75.75 0 0 0 1.5 0v-7.5Zm2.75 0a.75.75 0 0 0-1.5 0v5.5a.75.75 0 0 0 1.5 0v-5.5Zm3 0a.75.75 0 0 0-1.5 0v7.5a.75.75 0 0 0 1.5 0v-7.5Zm3 0a.75.75 0 0 0-1.5 0v5.5a.75.75 0 0 0 1.5 0v-5.5Z"/>
+              </svg>
+            </div>
+            <h2 id="empty-heading">No tasks yet</h2>
+            <p id="empty-helper">Add your first task above to get started.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

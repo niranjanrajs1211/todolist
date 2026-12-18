@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Desktop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-tint': '#EEF2FF',
+        'background': '#F5F7FB',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F9FAFB',
+        'surface-track': '#F3F4F6',
+        'on-surface': '#111827',
+        'on-surface-muted': '#6B7280',
+        'on-surface-disabled': '#9CA3AF',
+        'border': '#E5E7EB',
+        'danger': '#DC2626',
+        'danger-tint': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] w-full flex flex-col items-center px-md pt-3xl pb-3xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <section aria-label="TaskFlow To-Do Application" class="w-full max-w-[640px] bg-surface rounded-lg p-lg sm:p-2xl shadow-[0_8px_30px_rgba(16,24,40,0.08)] flex flex-col gap-md">
+      <!-- 1. Header -->
+      <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              TaskFlow
+            </h1>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Stay organized. Get things done.
+          </p>
+        </div>
+
+        <span id="tasks-counter" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-live="polite" class="inline-flex items-center self-start px-md py-sm rounded-full bg-primary-tint text-primary font-label text-label-lg tabular-nums shrink-0">
+          <span data-design-text-token="label-lg">3 tasks left</span>
+        </span>
+      </header>
+
+      <!-- 2. Input bar -->
+      <form id="task-form" class="flex items-center gap-sm sm:gap-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1 min-w-0 block">
+          <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">What needs to be done?</span>
+          <input id="new-task-input" type="text" placeholder="What needs to be done?" autocomplete="off" class="w-full h-[48px] px-md rounded-md border border-border bg-surface text-on-surface font-body text-body-lg placeholder:text-on-surface-muted focus:outline-none focus:border-2 focus:border-primary focus:ring-4 focus:ring-primary/15 transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-xs sm:gap-sm h-[48px] px-md sm:px-lg rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 transition-all duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add</span>
+        </button>
+      </form>
+
+      <!-- 3. Filter and action bar -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+        <div id="filter-tablist" role="tablist" aria-label="Filter tasks" class="grid grid-cols-3 sm:inline-flex items-center p-xs rounded-md bg-surface-track gap-xs w-full sm:w-auto">
+          <button role="tab" type="button" data-filter="all" aria-selected="true" tabindex="0" class="filter-tab min-h-[44px] sm:min-h-0 px-md py-sm rounded-sm bg-surface text-primary font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">All</span>
+          </button>
+          <button role="tab" type="button" data-filter="active" aria-selected="false" tabindex="-1" class="filter-tab min-h-[44px] sm:min-h-0 px-md py-sm rounded-sm text-on-surface/75 font-label text-label-lg hover:text-on-surface hover:bg-surface/60 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Active</span>
+          </button>
+          <button role="tab" type="button" data-filter="done" aria-selected="false" tabindex="-1" class="filter-tab min-h-[44px] sm:min-h-0 px-md py-sm rounded-sm text-on-surface/75 font-label text-label-lg hover:text-on-surface hover:bg-surface/60 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Done</span>
+          </button>
+        </div>
+
+        <button id="clear-completed-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="self-end sm:self-auto inline-flex items-center justify-center min-h-[44px] sm:min-h-0 py-xs px-sm rounded-sm font-label text-label-lg text-on-surface-muted hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Clear completed</span>
+        </button>
+      </div>
+
+      <!-- 4. Task list -->
+      <div class="border-t border-border pt-sm">
+        <ul id="task-list" class="flex flex-col gap-xs" aria-label="Tasks">
+          <!-- Rendered by script -->
+        </ul>
+
+        <!-- 5. Empty state -->
+        <div id="empty-state" hidden class="py-3xl px-md flex flex-col items-center justify-center text-center gap-sm">
+          <div class="w-[56px] h-[56px] rounded-full bg-primary-tint flex items-center justify-center text-primary mb-xs">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">assignment_turned_in</span>
+          </div>
+          <h2 id="empty-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+            No tasks yet
+          </h2>
+          <p id="empty-helper" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Add your first task above to get started.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      let tasks = [
+        { id: 1, text: 'Finish InternCircle Project 02', completed: false },
+        { id: 2, text: 'Push code to GitHub', completed: false },
+        { id: 3, text: 'Review LocalStorage notes', completed: false },
+        { id: 4, text: 'Set up project folder', completed: true }
+      ];
+      let currentFilter = 'all';
+      let nextId = 5;
+
+      const form = document.getElementById('task-form');
+      const input = document.getElementById('new-task-input');
+      const listEl = document.getElementById('task-list');
+      const emptyEl = document.getElementById('empty-state');
+      const emptyHeading = document.getElementById('empty-heading');
+      const emptyHelper = document.getElementById('empty-helper');
+      const counterEl = document.getElementById('tasks-counter');
+      const clearBtn = document.getElementById('clear-completed-btn');
+      const tabButtons = document.querySelectorAll('.filter-tab');
+
+      function updateCounter() {
+        const remaining = tasks.filter(t => !t.completed).length;
+        const label = remaining === 1 ? '1 task left' : `${remaining} tasks left`;
+        counterEl.querySelector('span').textContent = label;
+      }
+
+      function render() {
+        updateCounter();
+        const filtered = tasks.filter(t => {
+          if (currentFilter === 'active') return !t.completed;
+          if (currentFilter === 'done') return t.completed;
+          return true;
+        });
+
+        listEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          listEl.hidden = true;
+          emptyEl.hidden = false;
+          if (tasks.length === 0 || currentFilter === 'all') {
+            emptyHeading.textContent = 'No tasks yet';
+            emptyHelper.textContent = 'Add your first task above to get started.';
+          } else if (currentFilter === 'active') {
+            emptyHeading.textContent = 'Nothing active right now';
+            emptyHelper.textContent = 'All your tasks are completed or none have been added.';
+          } else {
+            emptyHeading.textContent = 'No completed tasks yet';
+            emptyHelper.textContent = 'Check off a task to see it appear here.';
+          }
+          return;
+        }
+
+        listEl.hidden = false;
+        emptyEl.hidden = true;
+
+        filtered.forEach(task => {
+          const li = document.createElement('li');
+          li.className = 'group flex items-center justify-between gap-md min-h-[64px] px-md rounded-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change';
+
+          const label = document.createElement('label');
+          label.className = 'flex items-center gap-md flex-1 min-w-0 cursor-pointer select-none py-sm';
+          label.setAttribute('data-component-id', task.completed ? 'checkbox-checked' : 'checkbox-standard');
+          label.setAttribute('data-component-type', 'checkbox');
+          label.setAttribute('data-component-variant', task.completed ? 'checked' : 'standard');
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = task.completed;
+          cb.className = 'peer sr-only';
+          cb.addEventListener('change', () => {
+            task.completed = cb.checked;
+            render();
+          });
+
+          const box = document.createElement('span');
+          box.className = task.completed
+            ? 'w-[24px] h-[24px] rounded-full border-2 border-primary bg-primary flex items-center justify-center transition-colors duration-state-change ease-state-change shrink-0'
+            : 'w-[24px] h-[24px] rounded-full border-2 border-on-surface-disabled bg-surface flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-primary/30 transition-colors duration-state-change ease-state-change shrink-0';
+
+          const checkIcon = document.createElement('span');
+          checkIcon.className = task.completed
+            ? 'material-symbols-outlined text-[16px] text-on-primary'
+            : 'material-symbols-outlined text-[16px] text-on-primary opacity-0';
+          checkIcon.setAttribute('aria-hidden', 'true');
+          checkIcon.textContent = 'check';
+          box.appendChild(checkIcon);
+
+          const textSpan = document.createElement('span');
+          textSpan.setAttribute('data-design-text-token', 'body-lg');
+          textSpan.className = task.completed
+            ? 'font-body text-body-lg text-on-surface-disabled line-through truncate'
+            : 'font-body text-body-lg text-on-surface truncate';
+          textSpan.textContent = task.text;
+
+          label.appendChild(cb);
+          label.appendChild(box);
+          label.appendChild(textSpan);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', `Delete ${task.text}`);
+          delBtn.setAttribute('data-component-id', 'button-icon');
+          delBtn.setAttribute('data-component-type', 'button');
+          delBtn.setAttribute('data-component-variant', 'icon');
+          delBtn.className = 'inline-flex items-center justify-center w-[44px] h-[44px] sm:w-[36px] sm:h-[36px] rounded-sm text-on-surface-disabled opacity-75 group-hover:opacity-100 hover:bg-danger-tint hover:text-danger focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/30 transition-colors duration-state-change ease-state-change shrink-0';
+
+          const delIcon = document.createElement('span');
+          delIcon.className = 'material-symbols-outlined text-[20px]';
+          delIcon.setAttribute('aria-hidden', 'true');
+          delIcon.textContent = 'delete';
+          delBtn.appendChild(delIcon);
+
+          delBtn.addEventListener('click', () => {
+            tasks = tasks.filter(t => t.id !== task.id);
+            render();
+          });
+
+          li.appendChild(label);
+          li.appendChild(delBtn);
+          listEl.appendChild(li);
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        tasks.unshift({ id: nextId++, text: val, completed: false });
+        input.value = '';
+        render();
+      });
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          tabButtons.forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.tabIndex = active ? 0 : -1;
+            if (active) {
+              b.className = 'filter-tab min-h-[44px] sm:min-h-0 px-md py-sm rounded-sm bg-surface text-primary font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change';
+            } else {
+              b.className = 'filter-tab min-h-[44px] sm:min-h-0 px-md py-sm rounded-sm text-on-surface/75 font-label text-label-lg hover:text-on-surface hover:bg-surface/60 transition-colors duration-state-change ease-state-change';
+            }
+          });
+          render();
+        });
+      });
+
+      clearBtn.addEventListener('click', () => {
+        tasks = tasks.filter(t => !t.completed);
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
